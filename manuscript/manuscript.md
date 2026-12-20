@@ -328,12 +328,16 @@ In FAERS, the result of a disproportionality analysis depends strongly on which 
 37. Mantel N, Haenszel W. Statistical aspects of the analysis of data from retrospective studies of disease. J Natl Cancer Inst. 1959;22:719–48. https://doi.org/10.1093/jnci/22.4.719.
 38. Robins J, Breslow N, Greenland S. Estimators of the Mantel–Haenszel variance consistent in both sparse data and large-strata limiting models. Biometrics. 1986;42:311–23. https://doi.org/10.2307/2531052.
 
-# Electronic Supplementary Material (outline)
+# Electronic Supplementary Material
+
+ESM 1 (Word document) contains Supplementary Tables S1–S7:
 
 - Table S1. MedDRA Preferred Terms defining the four OMOP outcomes.
 - Table S2. GLP-1 RA and SGLT2i names, and Preferred Terms defining the eight case-study events.
 - Table S3. Negative-control outcomes for the case study (20 candidates; 19 found).
-- Table S4. READUS-PV checklist.
-- Table S5. Performance of all 72 specifications (reference_spec_performance.csv).
-- Table S6. Per-pair multiverse summaries (reference_pair_summary.csv).
-- Table S7. Masking ingredients selected for each outcome.
+- Table S4. READUS-PV reporting map.
+- Table S5. Performance of all 72 specifications on the OMOP reference set.
+- Table S6. Multiverse summary for each of the 289 reference-set pairs.
+- Table S7. Masking ingredients removed for each outcome.
+
+ESM 2 and ESM 3 (CSV files) are machine-readable copies of Tables S5 and S6.
