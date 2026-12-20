@@ -1,0 +1,57 @@
+drug,event,dimension,share
+GLP-1 RA,DKA,dedup,7.946989568726639e-06
+GLP-1 RA,DKA,role,0.0002166692653494874
+GLP-1 RA,DKA,reporter,0.018397145360500203
+GLP-1 RA,DKA,masking,5.5406848144771914e-05
+GLP-1 RA,DKA,adjust,0.00036796447728792926
+GLP-1 RA,DKA,reference,0.9788634004456747
+GLP-1 RA,DKA,interactions,0.0020914666134742577
+GLP-1 RA,GI obstruction,dedup,6.0862218442557866e-05
+GLP-1 RA,GI obstruction,role,0.00043700785586603456
+GLP-1 RA,GI obstruction,reporter,0.2306523887360112
+GLP-1 RA,GI obstruction,masking,8.693625676826805e-05
+GLP-1 RA,GI obstruction,adjust,0.0010852216442529445
+GLP-1 RA,GI obstruction,reference,0.7622388586576279
+GLP-1 RA,GI obstruction,interactions,0.005438724631031233
+GLP-1 RA,Gallbladder,dedup,1.1531030526345688e-05
+GLP-1 RA,Gallbladder,role,0.002401455271047686
+GLP-1 RA,Gallbladder,reporter,0.9045335061283473
+GLP-1 RA,Gallbladder,masking,0.006341536723566635
+GLP-1 RA,Gallbladder,adjust,3.429808151678672e-05
+GLP-1 RA,Gallbladder,reference,0.0701875248761133
+GLP-1 RA,Gallbladder,interactions,0.016490147888882034
+GLP-1 RA,Genital mycotic,dedup,3.299662638296715e-09
+GLP-1 RA,Genital mycotic,role,0.0010658133540559125
+GLP-1 RA,Genital mycotic,reporter,0.0009497471224899937
+GLP-1 RA,Genital mycotic,masking,5.3526765841518175e-05
+GLP-1 RA,Genital mycotic,adjust,2.7905749312049072e-06
+GLP-1 RA,Genital mycotic,reference,0.9958182571928634
+GLP-1 RA,Genital mycotic,interactions,0.002109861690155368
+GLP-1 RA,Nausea/vomiting,dedup,0.0008562818356549607
+GLP-1 RA,Nausea/vomiting,role,0.05172887482474639
+GLP-1 RA,Nausea/vomiting,reporter,0.5413774379741132
+GLP-1 RA,Nausea/vomiting,masking,0.0009792811869817441
+GLP-1 RA,Nausea/vomiting,adjust,0.06643324851935835
+GLP-1 RA,Nausea/vomiting,reference,0.06036545881831063
+GLP-1 RA,Nausea/vomiting,interactions,0.27825941684083466
+GLP-1 RA,Optic neuropathy,dedup,2.885530109337625e-07
+GLP-1 RA,Optic neuropathy,role,4.556120911028453e-05
+GLP-1 RA,Optic neuropathy,reporter,0.14299168295084688
+GLP-1 RA,Optic neuropathy,masking,0.005571883770335398
+GLP-1 RA,Optic neuropathy,adjust,0.001693188915702803
+GLP-1 RA,Optic neuropathy,reference,0.8350607503782992
+GLP-1 RA,Optic neuropathy,interactions,0.014636644222694506
+GLP-1 RA,Pancreatitis,dedup,1.1780345900892692e-05
+GLP-1 RA,Pancreatitis,role,0.00028613402681095223
+GLP-1 RA,Pancreatitis,reporter,0.23328792928482453
+GLP-1 RA,Pancreatitis,masking,0.0003837246761961759
+GLP-1 RA,Pancreatitis,adjust,0.00030199488447765034
+GLP-1 RA,Pancreatitis,reference,0.7612078960460206
+GLP-1 RA,Pancreatitis,interactions,0.004520540735769241
+GLP-1 RA,Suicidality,dedup,0.00016846503515549973
+GLP-1 RA,Suicidality,role,0.004004992053986259
+GLP-1 RA,Suicidality,reporter,0.13197698410934786
+GLP-1 RA,Suicidality,masking,4.370713636493516e-05
+GLP-1 RA,Suicidality,adjust,0.006452405765567208
+GLP-1 RA,Suicidality,reference,0.8309471847445181
+GLP-1 RA,Suicidality,interactions,0.026406261155060062

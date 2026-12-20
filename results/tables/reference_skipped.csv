@@ -1,0 +1,9 @@
+drug,outcome,reason
+AMYLASES,OMOP Acute Liver Failure 1,drug not found
+ENDOPEPTIDASES,OMOP Acute Liver Failure 1,drug not found
+AMYLASES,OMOP Acute Renal Failure 1,drug not found
+ENDOPEPTIDASES,OMOP Acute Renal Failure 1,drug not found
+AMYLASES,OMOP Acute myocardial Infarction  1,drug not found
+ENDOPEPTIDASES,OMOP Acute myocardial Infarction  1,drug not found
+AMYLASES,HOI Upper GI #3,drug not found
+ENDOPEPTIDASES,HOI Upper GI #3,drug not found

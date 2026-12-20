@@ -1,0 +1,42 @@
+[04:22:28] Data folder: /kaggle/input/datasets/rangan25102/faers-parsed
+[04:22:28] SQLite: /kaggle/input/datasets/rangan25102/faers-parsed/faers-data.sqlite
+[04:22:29]   demo  <- DEMOGRAPHIC.csv  columns: ['ISR', 'PRIMARYID', 'CASEID', 'CASEVERSION', 'CASE_NUM', 'I_F_COD', 'FOLL_SEQ', 'IMAGE', 'EVENT_DT', 'MFR_DT', 'INIT_FDA_DT', 'FDA_DT', 'REPT_COD', 'AUTH_NUM', 'MFR_NUM', 'MFR_SNDR', 'LIT_REF', 'AGE', 'AGE_COD', 'AGE_GRP', 'SEX', 'GNDR_COD', 'E_SUB', 'WT', 'WT_COD', 'REPT_DT', 'OCCP_COD', 'DEATH_DT', 'TO_MFR', 'CONFID', 'REPORTER_COUNTRY', 'OCCR_COUNTRY']
+[04:22:29]   drug  <- DRUG.csv  columns: ['ISR', 'PRIMARYID', 'CASEID', 'DRUG_SEQ', 'ROLE_COD', 'DRUGNAME', 'PROD_AI', 'VAL_VBM', 'ROUTE', 'DOSE_VBM', 'CUM_DOSE_CHR', 'CUM_DOSE_UNIT', 'DECHAL', 'RECHAL', 'LOT_NUM', 'EXP_DT', 'NDA_NUM', 'DOSE_AMT', 'DOSE_UNIT', 'DOSE_FORM', 'DOSE_FREQ']
+[04:22:29]   reac  <- REACTION.csv  columns: ['ISR', 'PRIMARYID', 'CASEID', 'PT', 'DRUG_REC_ACT']
+[04:22:30]   outc  <- OUTCOME.csv  columns: ['ISR', 'PRIMARYID', 'CASEID', 'OUTC_COD']
+[04:22:30]   indi  <- INDICATION.csv  columns: ['ISR', 'PRIMARYID', 'CASEID', 'DRUG_SEQ', 'INDI_DRUG_SEQ', 'INDI_PT']
+[04:22:30]   ther  <- THERAPY.csv  columns: ['ISR', 'PRIMARYID', 'CASEID', 'DRUG_SEQ', 'START_DT', 'END_DT', 'DUR', 'DUR_COD']
+[04:22:30] Cache 1/4: DEMOGRAPHIC
+[04:29:58]   17,035,558 reports
+[04:29:58] Cache 2/4: DRUG (all drugs, ingredient-coded)
+[04:45:00]   61,918,368 drug rows, 747,268 distinct ingredient/name keys
+[04:45:00] Cache 3/4: REACTION
+[04:50:09]   50,739,664 report-PT pairs, 23,632 PTs
+[04:50:09] Cache 4/4: deduplication flags
+[04:51:24]   reports: all 17,035,558; caseid 17,035,240; two-stage 16,722,548
+[04:51:27] Cache written to /kaggle/working/mv_cache
+[04:51:51] Loaded cache: 17,035,558 reports, 61,918,368 drug rows, 50,739,664 report-PT pairs
+[04:51:51] Downloading the OMOP reference set (OHDSI MethodEvaluation)...
+[04:52:04] Reference set: 399 pairs (165 positive, 234 negative)
+[04:55:30] Reference pairs found in FAERS: 391; skipped 8
+[04:55:51]   reference set: 25/391 pairs (2 s)
+[04:55:51]   reference set: 50/391 pairs (2 s)
+[04:55:53]   reference set: 75/391 pairs (4 s)
+[04:55:55]   reference set: 100/391 pairs (7 s)
+[04:55:56]   reference set: 125/391 pairs (7 s)
+[04:55:56]   reference set: 150/391 pairs (7 s)
+[04:55:57]   reference set: 175/391 pairs (8 s)
+[04:55:59]   reference set: 200/391 pairs (10 s)
+[04:56:00]   reference set: 225/391 pairs (11 s)
+[04:56:02]   reference set: 250/391 pairs (14 s)
+[04:56:03]   reference set: 275/391 pairs (15 s)
+[04:56:05]   reference set: 300/391 pairs (17 s)
+[04:56:06]   reference set: 325/391 pairs (17 s)
+[04:56:06]   reference set: 350/391 pairs (17 s)
+[04:56:07]   reference set: 375/391 pairs (18 s)
+[04:56:07]   reference set: 391/391 pairs (18 s)
+[04:56:07] Pairs with >= 3 exposed cases in the default spec: 289
+[04:57:12] Reference: AUC across specs 0.784-0.870; default 0.827; CRS 0.677; type I error raw median 0.59 -> calibrated 0.05
+[04:57:13] Case study: GLP-1 RA (multiverse incl. SGLT2i comparator)
+[04:59:26]   GLP-1: 25/27 pairs (63 s)
+[04:59:31]   GLP-1: 27/27 pairs (68 s)

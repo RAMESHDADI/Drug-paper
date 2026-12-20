@@ -1,0 +1,85 @@
+---
+title: "Electronic Supplementary Material"
+---
+
+**How Much Do Analytic Choices Change Disproportionality Results in FAERS? A Multiverse Analysis with Empirical Calibration, Benchmarked on the OMOP Reference Set**
+
+Dadi Ramesh, Madhu. Drug Safety (submitted)
+
+# Table S1 MedDRA Preferred Terms defining the four OMOP outcomes
+
+| Outcome | Preferred Terms |
+|---|---|
+| Acute liver injury | Drug-Induced Liver Injury; Hepatotoxicity; Liver Injury; Hepatitis Acute; Acute Hepatic Failure; Hepatic Failure; Hepatocellular Injury; Hepatitis Fulminant; Hepatitis Toxic; Jaundice Cholestatic; Mixed Liver Injury; Cholestatic Liver Injury |
+| Acute kidney injury | Acute Kidney Injury; Renal Failure Acute; Renal Failure; Renal Injury; Nephropathy Toxic; Renal Tubular Necrosis; Acute Prerenal Failure |
+| Acute myocardial infarction | Acute Myocardial Infarction; Myocardial Infarction |
+| Upper gastrointestinal bleeding | Upper Gastrointestinal Haemorrhage; Gastrointestinal Haemorrhage; Gastric Ulcer Haemorrhage; Duodenal Ulcer Haemorrhage; Haematemesis; Melaena; Peptic Ulcer Haemorrhage; Gastric Haemorrhage |
+
+All listed terms were present in the MedDRA version of the data set. Definitions were not Standardised MedDRA Queries.
+
+# Table S2 Drug names and event definitions for the GLP-1 receptor agonist case study
+
+| Item | Names or Preferred Terms |
+|---|---|
+| GLP-1 RA (exposure) | Semaglutide; Ozempic; Wegovy; Rybelsus; Liraglutide; Victoza; Saxenda; Xultophy; Dulaglutide; Trulicity; Exenatide; Byetta; Bydureon; Lixisenatide; Adlyxin; Lyxumia; Soliqua; Suliqua; Albiglutide; Tanzeum; Eperzan; Tirzepatide; Mounjaro; Zepbound |
+| SGLT2i (comparator) | Empagliflozin; Jardiance; Synjardy; Glyxambi; Trijardy; Dapagliflozin; Farxiga; Forxiga; Xigduo; Qtern; Qternmet; Canagliflozin; Invokana; Invokamet; Ertugliflozin; Steglatro; Segluromet; Steglujan; Bexagliflozin; Brenzavvy; Sotagliflozin; Inpefa |
+| Pancreatitis | Pancreatitis; Pancreatitis Acute; Pancreatitis Necrotising; Pancreatitis Haemorrhagic; Oedematous Pancreatitis |
+| GI obstruction | Gastroparesis; Diabetic Gastroparesis; Gastrointestinal Hypomotility; Ileus; Ileus Paralytic; Mechanical Ileus; Intestinal Obstruction; Small Intestinal Obstruction; Obstruction Gastric; Impaired Gastric Emptying |
+| Suicidality | Suicidal Ideation; Suicide Attempt; Completed Suicide; Suicidal Behaviour; Intentional Self-Injury |
+| Optic neuropathy | Optic Ischaemic Neuropathy; Non-Arteritic Anterior Ischaemic Optic Neuropathy; Ischaemic Optic Neuropathy |
+| Nausea/vomiting | Nausea; Vomiting |
+| Gallbladder | Cholelithiasis; Cholecystitis; Cholecystitis Acute; Cholecystitis Chronic; Biliary Colic; Gallbladder Disorder |
+| DKA | Diabetic Ketoacidosis; Euglycaemic Diabetic Ketoacidosis; Ketoacidosis |
+| Genital mycotic | Genital Infection Fungal; Vulvovaginal Candidiasis; Vulvovaginal Mycotic Infection; Balanitis Candida; Genital Candidiasis |
+
+Names were matched after normalisation (upper case, punctuation and parenthetical text removed) against all drug name fields. Terms absent from the data set's MedDRA version were ignored.
+
+# Table S3 Negative-control outcomes for the case study
+
+| Preferred Term | Present in data |
+|---|---|
+| Ingrowing Nail | Yes |
+| Otitis Externa | Yes |
+| Contact Dermatitis | No |
+| Tooth Fracture | Yes |
+| Ligament Sprain | Yes |
+| Rotator Cuff Syndrome | Yes |
+| Carpal Tunnel Syndrome | Yes |
+| Plantar Fasciitis | Yes |
+| Seasonal Allergy | Yes |
+| Conjunctivitis Allergic | Yes |
+| Tinea Pedis | Yes |
+| Laceration | Yes |
+| Sunburn | Yes |
+| Hordeolum | Yes |
+| Muscle Strain | Yes |
+| Tendonitis | Yes |
+| Bursitis | Yes |
+| Dental Caries | Yes |
+| Onychomycosis | Yes |
+| Epicondylitis | Yes |
+
+Candidates were chosen for having no plausible causal relation with either GLP-1 RAs or SGLT2is. [Authors: add the clinical review of this list before submission.]
+
+# Table S4 READUS-PV checklist
+
+[To be completed by the authors using the official READUS-PV checklist (Fusaroli et al., Drug Saf. 2024;47:575–84), with the manuscript section for each item.]
+
+# Table S5 Performance of all 72 specifications
+
+Provided as a separate file: reference_spec_performance.csv (one row per specification: AUC, sensitivity, specificity and type I error before and after calibration, and the fitted null mean and standard deviation).
+
+# Table S6 Per-pair multiverse summaries
+
+Provided as a separate file: reference_pair_summary.csv (one row per reference-set pair: median and interquartile range of log ROR, share of significant specifications, calibrated robustness score, direction flip).
+
+# Table S7 Masking ingredients removed in the masked specifications
+
+| Outcome | Ingredients removed (most frequent set; pairs using it) |
+|---|---|
+| Acute liver injury | Calcium Glubionate; Flumethasone Pivalate; Pyrazinamide; Paracetamol; Isoniazid (115 of 116 pairs) |
+| Acute kidney injury | Trasylol; Emtricitabine Rilpivirine Hydrochloride Tenofovir Disoproxil Fumarate; Omeprazole Magnesium; Dexlansoprazole; Cobicistat Elvitegravir Emtricitabine Tenofovir Disoproxil Fumarate (86 of 86 pairs) |
+| Acute myocardial infarction | Propacet 100; Propoxyphene Napsylate W Acetaminophen; Propoxyphene Hcl; Vioxx; Rosiglitazone Maleate (100 of 100 pairs) |
+| Upper gastrointestinal bleeding | Rivaroxaban; Aspirin; Dabigatran; Clopidogrel Bisulfate; Pradaxa (88 of 89 pairs) |
+
+For each outcome, suspect-role ingredients with at least 20 outcome reports were ranked by reporting odds ratio; the five highest-ranked, excluding the target drug, were removed. When a target drug was among the top five, the next-ranked ingredient was used, so the set differed for a few pairs. Brand names were not always merged with their ingredients.
