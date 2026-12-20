@@ -59,11 +59,30 @@ Names were matched after normalisation (upper case, punctuation and parenthetica
 | Onychomycosis | Yes |
 | Epicondylitis | Yes |
 
-Candidates were chosen for having no plausible causal relation with either GLP-1 RAs or SGLT2is. [Authors: add the clinical review of this list before submission.]
+The authors selected these outcomes as common conditions with no known pharmacological link to either GLP-1 RAs or SGLT2is. The list was not adjudicated by an independent clinical panel (see Limitations in the main text).
 
 # Table S4 READUS-PV checklist
 
-[To be completed by the authors using the official READUS-PV checklist (Fusaroli et al., Drug Saf. 2024;47:575–84), with the manuscript section for each item.]
+| Reporting area | Where reported |
+|---|---|
+| Title and abstract: study type, database, drugs and events, main results | Title; Abstract |
+| Background and rationale; objectives | Sections 1 and 2 |
+| Data source, version and period covered | Section 3.1 |
+| Data selection and handling of duplicates | Sections 3.1 and 3.3 (deduplication); Table 1 |
+| Definition of drugs of interest, including drug-role selection and name matching | Sections 3.2, 3.3 and 3.7; ESM Table S2 |
+| Definition of events (MedDRA terms) | Sections 3.2 and 3.7; ESM Tables S1 and S2 |
+| Comparator / reference group | Sections 3.3 and 3.7; Table 1 |
+| Disproportionality measure, statistical threshold and adjustment | Sections 3.3–3.5 |
+| Handling of masking and other biases; negative and positive controls | Sections 3.3, 3.4 and 3.7; ESM Tables S3 and S7 |
+| Sensitivity analyses | Section 3.3 (72/144 specifications); Section 3.6 |
+| Software and code availability | Section 3.8; Declarations |
+| Descriptive results: number of reports, cases and exposed cases | Section 4.1; Section 3.2 |
+| Main disproportionality results with confidence intervals | Sections 4.2–4.5; Tables 2 and 3; Figs. 1–5 |
+| Interpretation in light of limitations of spontaneous reporting; no causal claims | Sections 5.2–5.5 |
+| Limitations | Section 5.5 |
+| Funding, competing interests, data availability | Declarations |
+
+This table maps the main READUS-PV reporting areas (Fusaroli et al., Drug Saf. 2024;47:575–84) to the manuscript. The completed official READUS-PV checklist is provided as a separate file at submission.
 
 # Table S5 Performance of all 72 specifications
 

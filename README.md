@@ -37,7 +37,7 @@ manuscript/                               Word manuscript and supplementary mate
 
 ## How to reproduce
 
-1. **Data.** Add a parsed FAERS/AERS dataset (DEMOGRAPHIC, DRUG, REACTION, OUTCOME, INDICATION, SOURCE, THERAPY as CSV, or a SQLite file) to a Kaggle notebook. FAERS raw data are public from the US FDA; they are not included here.
+1. **Data.** The study used the Kaggle dataset [FAERS Parsed](https://www.kaggle.com/datasets/rangan25102/faers-parsed) (legacy AERS + FAERS, 2004–2023). Add it, or another parsed FAERS/AERS dataset (DEMOGRAPHIC, DRUG, REACTION, OUTCOME, INDICATION, SOURCE, THERAPY as CSV, or a SQLite file) to a Kaggle notebook. FAERS raw data are public from the US FDA; they are not included here.
 2. **Run the pipeline** (about 40 minutes on a Kaggle CPU notebook):
    ```bash
    python code/multiverse/faers_multiverse.py --base /kaggle/input/<your-dataset> \

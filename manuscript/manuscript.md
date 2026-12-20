@@ -18,6 +18,8 @@ Dadi Ramesh^1^\*, Madhu^2^
 
 **Word count:** abstract 246; main text 3,813 (Introduction to Conclusions). Tables 3; figures 5; electronic supplementary material 1.
 
+**Keywords:** pharmacovigilance; FAERS; disproportionality analysis; multiverse analysis; empirical calibration; negative controls; GLP-1 receptor agonists
+
 # Abstract
 
 **Introduction:** Disproportionality analyses of the US FDA Adverse Event Reporting System (FAERS) require many analytic choices, but published studies usually report one specification.
@@ -76,7 +78,7 @@ These studies leave three questions open. First, how large is the variation caus
 
 ## 3.1 Data source
 
-We used a parsed copy of the legacy AERS and FAERS quarterly files (demographic, drug, reaction, outcome, indication, report-source and therapy tables), covering [first quarter–last quarter; to be completed]. Legacy records were merged with FAERS records by harmonising identifiers (ISR, CASE, GNDR_COD) to their FAERS equivalents; legacy ISR values were offset to keep report identifiers unique. Drug names were normalised (upper case, punctuation and parenthetical text removed). Adverse events were coded as MedDRA Preferred Terms (PTs). Only reports with at least one PT were analysed. The data set held 17,035,558 reports, 61,918,368 drug records and 50,739,664 report–PT pairs covering 23,632 PTs.
+We used a publicly available parsed copy of the legacy AERS and FAERS quarterly files ("FAERS Parsed", Kaggle; https://www.kaggle.com/datasets/rangan25102/faers-parsed), with demographic, drug, reaction, outcome, indication, report-source and therapy tables. It covers reports received from 2004 to 2023; the 2023 data appear incomplete (1.15 million reports, against 1.53 million in 2022). Legacy records were merged with FAERS records by harmonising identifiers (ISR, CASE, GNDR_COD) to their FAERS equivalents; legacy ISR values were offset to keep report identifiers unique. Drug names were normalised (upper case, punctuation and parenthetical text removed). Adverse events were coded as MedDRA Preferred Terms (PTs). Only reports with at least one PT were analysed. The data set held 17,035,558 reports, 61,918,368 drug records and 50,739,664 report–PT pairs covering 23,632 PTs.
 
 ## 3.2 Reference set and outcome definitions
 
@@ -265,9 +267,9 @@ In FAERS, the result of a disproportionality analysis depends strongly on which 
 
 # Declarations
 
-**Funding:** [To be completed by the authors, or: No funding was received for this study.]
+**Funding:** No funding was received for the conduct of this study or the preparation of this article.
 
-**Conflicts of interest/Competing interests:** [To be completed by the authors.]
+**Conflicts of interest/Competing interests:** Dadi Ramesh and Madhu declare that they have no competing interests relevant to the content of this article.
 
 **Ethics approval:** Not applicable. The study used publicly available, de-identified data.
 
@@ -275,13 +277,13 @@ In FAERS, the result of a disproportionality analysis depends strongly on which 
 
 **Consent for publication:** Not applicable.
 
-**Availability of data and material:** FAERS quarterly data files are publicly available from the US Food and Drug Administration. The OMOP reference set is available in the OHDSI MethodEvaluation package. Result tables are provided in the ESM.
+**Availability of data and material:** FAERS quarterly data files are publicly available from the US Food and Drug Administration; the parsed copy used here is available at https://www.kaggle.com/datasets/rangan25102/faers-parsed. The OMOP reference set is available in the OHDSI MethodEvaluation package. Result tables are provided in the ESM.
 
 **Code availability:** The analysis code, figure code and result tables are available at https://github.com/RAMESHDADI/Drug-paper.
 
-**Author contributions:** Dadi Ramesh: conceptualisation, methodology, software, formal analysis, writing – original draft. Madhu: [roles to be confirmed], writing – review and editing. [Confirm or edit these CRediT roles before submission.]
+**Author contributions:** Dadi Ramesh: conceptualisation, methodology, software, formal analysis, writing – original draft. Madhu: validation, investigation, writing – review and editing. Both authors read and approved the final version.
 
-**Acknowledgements:** [To be completed.]
+**Acknowledgements:** The authors thank the US Food and Drug Administration for making FAERS data publicly available, the Observational Health Data Sciences and Informatics (OHDSI) community for the OMOP reference set, and the contributor of the parsed FAERS dataset on Kaggle. The information in FAERS does not represent the opinion of the FDA.
 
 # References
 
