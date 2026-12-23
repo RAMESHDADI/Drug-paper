@@ -1,0 +1,58 @@
+[06:27:19] Newer FDA quarters found in /kaggle/working/faers_new: ['24Q1', '24Q2', '24Q3', '24Q4', '25Q1', '25Q2']
+[06:27:19]   [main] demo  <- /kaggle/input/datasets/rangan25102/faers-parsed/DEMOGRAPHIC.csv
+[06:27:19]   [main] drug  <- /kaggle/input/datasets/rangan25102/faers-parsed/DRUG.csv
+[06:27:19]   [main] reac  <- /kaggle/input/datasets/rangan25102/faers-parsed/REACTION.csv
+[06:27:19]   [new-quarters] demo  <- 6 quarterly files ['24Q1', '24Q2', '24Q3', '24Q4', '25Q1', '25Q2']
+[06:27:19]   [new-quarters] drug  <- 6 quarterly files ['24Q1', '24Q2', '24Q3', '24Q4', '25Q1', '25Q2']
+[06:27:19]   [new-quarters] reac  <- 6 quarterly files ['24Q1', '24Q2', '24Q3', '24Q4', '25Q1', '25Q2']
+[06:27:19] Cache 1/4: DEMOGRAPHIC
+[06:36:39]   19,448,735 reports; by source: main 17,035,558, new-quarters 2,413,177
+[06:36:39] Cache 2/4: DRUG
+[06:52:45]   73,492,068 drug rows, 777,749 ingredient/name keys
+[06:52:45] Cache 3/4: REACTION
+[06:58:08]   59,188,945 report-PT pairs, 24,421 PTs
+[06:58:08] Cache 4/4: deduplication and report attributes
+[06:59:26]   reports: all 19,448,735; caseid 19,045,791; two-stage 18,680,209
+[06:59:38] Cache written to /kaggle/working/surge_cache
+[06:59:50] Quarters analysed: 2004Q1 to 2025Q2 (86 quarters)
+[06:59:51] Analysis universe: 18,679,776 deduplicated reports with a reaction, 2004Q1-2025Q2; lawyer reports 489,112 (2.62%)
+[06:59:57]   27,228,492 suspect ingredient-report pairs over 130,224 ingredients
+[07:02:06]   aggregation done in 129 s
+[07:02:08]   2,489,749 pairs with >= 3 reports; 589,487 pairs with >= 20 (time series); 14,139,784 pair-quarter cells
+[07:02:24] Surges: 168,104 of 589,487 pairs have >= 1 surge quarter; 234,419 episodes
+[07:14:28]   litigation-labelled episodes (lawyer share >= 0.5): 3,735 (1.6%)
+[07:22:14] Distortion:
+                                 analysis  signals_all  signals_after  lost  gained  lost_pct
+                   without lawyer reports      1415652        1409162 21397   14907  1.511459
+        without own surge-episode reports      1415652        1391951 23701       0  1.674211
+without own predicted-litigation episodes      1415652        1414223  1429       0  0.100943
+[07:25:21] Reference litigated pairs:
+                             id  reports  lawyer_share  surge_quarters first_surge  lawyer_share_surge         ror  ror_nolawyer  db_episodes  db_litigation_episodes  db_max_p_gb
+           rivaroxaban_bleeding    46128      0.010774               2      2016Q2            0.012533   25.602953     24.932196            6                       0     0.522225
+            dabigatran_bleeding    20639      0.000339               1      2014Q3            0.000000   19.616490     19.269954           14                       0     0.572026
+    pioglitazone_bladder_cancer     9616      0.546901              19      2011Q3            0.563742  419.337214    316.044376           11                       6     0.946699
+               rosiglitazone_mi    37060      0.059039              12      2010Q2            0.062380   83.912104     91.194682           12                       0     0.884589
+              canagliflozin_dka     4437      0.000451               1      2017Q2            0.000000  143.420658    145.103069            2                       0     0.115719
+       canagliflozin_amputation     3843      0.015873              10      2018Q1            0.011370  463.980508    454.140596            8                       0     0.873994
+              dapagliflozin_dka     3956      0.000253               0                             NaN   84.494905     85.307466            3                       0     0.001537
+        aripiprazole_compulsive     2992      0.407420              10      2017Q1            0.573423  148.948352     87.459665           20                      10     0.889683
+    testosterone_cardiovascular     9445      0.789307              16      2014Q2            0.851813   12.700194      2.903714           28                      28     0.992453
+                     ppi_kidney    59248      0.296010              17      2018Q1            0.319607   18.741667     13.967247          175                      26     0.988318
+             docetaxel_alopecia    29866      0.492132              20      2016Q4            0.501326   74.868081     37.929952            7                       4     0.963433
+                  docetaxel_eye      946      0.601480              10      2021Q3            0.835821    8.607750      4.167630            7                       7     0.973374
+           teprotumumab_hearing     1080      0.138889               0                             NaN   53.790029     45.566297            1                       0     0.028924
+  buprenorphine_naloxone_dental     1309      0.075630               7      2020Q4            0.049149    5.111726      8.140329           14                       3     0.909661
+ medroxyprogesterone_meningioma      716      0.865922               3      2024Q4            0.912333  195.876184     33.063249            3                       3     0.915158
+              ranitidine_cancer   261223      0.506292              22      2014Q2            0.506531  186.552020    123.799623           36                      14     0.986380
+      sartan_nitrosamine_cancer     4305      0.131243               4      2018Q3            0.059199    0.953624      1.162218           30                       3     0.951396
+                 glp1_gi_injury     3523      0.144763               7      2023Q4            0.215495    4.088994      3.499788           13                       6     0.454908
+                     glp1_naion      273      0.000000               4      2024Q3            0.000000   11.338943     12.348490            2                       0     0.002503
+     alendronate_femur_fracture    12342      0.239994              10      2011Q4            0.313673  287.362094    219.026939           14                       0     0.969901
+      ondansetron_birth_defects      765      0.162092              11      2015Q1            0.201566   46.276244     42.830745           11                       0     0.869151
+         olmesartan_enteropathy     5719      0.126596              11      2015Q3            0.142404  503.058351    438.897749           20                       0     0.955544
+               drospirenone_vte    16258      0.206667              10      2012Q1            0.213932   30.151712     27.959165           21                      10     0.993994
+           pentosan_maculopathy     2428      0.778418              22      2018Q4            0.782265 1211.571869    312.844385            8                       5     0.981749
+      nilotinib_atherosclerosis     1064      0.252820               6      2018Q4            0.538674   16.410308     12.729301            4                       2     0.957776
+     fluoroquinolone_neuropathy     5103      0.103665               6      2015Q3            0.224619    8.834362      7.865503           15                       1     0.975242
+            levofloxacin_tendon     7765      0.029491               2      2010Q4            0.118000  131.019489    126.961797            3                       0     0.012595
+acetaminophen_prenatal_asd_adhd      940      0.693617              16      2020Q3            0.750594    9.323728      3.616408            9                       4     0.992230

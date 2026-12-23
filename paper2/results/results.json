@@ -1,0 +1,226 @@
+{
+ "sources": [
+  "main",
+  "new-quarters"
+ ],
+ "quarters": [
+  "2004Q1",
+  "2025Q2"
+ ],
+ "pairs_ts": 589487,
+ "pairs_with_surge": 168104,
+ "episodes": 234419,
+ "litigation_episodes": 3735,
+ "classifier": {
+  "importance": [
+   {
+    "feature": "us_share",
+    "importance_mean": 0.09405638393674312,
+    "importance_sd": 0.003552909982389918
+   },
+   {
+    "feature": "mean_loglag",
+    "importance_mean": 0.038650448571825494,
+    "importance_sd": 0.005126705376601419
+   },
+   {
+    "feature": "agemiss_share",
+    "importance_mean": 0.01006145397260716,
+    "importance_sd": 0.0016926853868350477
+   },
+   {
+    "feature": "mean_npt",
+    "importance_mean": 0.007827554731432563,
+    "importance_sd": 0.0008297099854349974
+   },
+   {
+    "feature": "mean_ndrug",
+    "importance_mean": 0.004657023588651554,
+    "importance_sd": 0.00041915071580234553
+   },
+   {
+    "feature": "lag_missing",
+    "importance_mean": 0.0036472513622701984,
+    "importance_sd": 0.0003632536549110351
+   },
+   {
+    "feature": "template_share",
+    "importance_mean": 0.0021095283144667463,
+    "importance_sd": 0.00012298037007907418
+   },
+   {
+    "feature": "drug_concurrency",
+    "importance_mean": 0.0011476529821897064,
+    "importance_sd": 0.00026224433031079105
+   },
+   {
+    "feature": "d_agemiss",
+    "importance_mean": 0.001128403225699126,
+    "importance_sd": 7.694846682081778e-05
+   },
+   {
+    "feature": "log_excess",
+    "importance_mean": 0.0010501529655648988,
+    "importance_sd": 0.00017427767383820184
+   }
+  ],
+  "performance": [
+   {
+    "model": "gradient_boosting",
+    "evaluation": "grouped 5-fold CV (episodes starting <= 2022Q4)",
+    "n": 161002,
+    "n_pos": 3579,
+    "auroc": 0.965161667305776,
+    "auprc": 0.6558901375838677,
+    "brier": 0.0275903627238919,
+    "prevalence": 0.02222953752127303,
+    "auroc_ci": [
+     0.9618652986271626,
+     0.968545843225719
+    ],
+    "auprc_ci": [
+     0.6413170116533694,
+     0.6711197808124748
+    ]
+   },
+   {
+    "model": "logistic",
+    "evaluation": "grouped 5-fold CV (episodes starting <= 2022Q4)",
+    "n": 161002,
+    "n_pos": 3579,
+    "auroc": 0.9233123683433879,
+    "auprc": 0.23016974003569252,
+    "brier": 0.09356491615213394,
+    "prevalence": 0.02222953752127303,
+    "auroc_ci": [
+     0.9181833870717555,
+     0.9287857587723477
+    ],
+    "auprc_ci": [
+     0.21909753399302828,
+     0.24050755645506944
+    ]
+   },
+   {
+    "model": "single feature: template_share",
+    "evaluation": "training-era episodes",
+    "n": 161002,
+    "n_pos": 3579,
+    "auroc": 0.5510399353166743,
+    "auprc": 0.07799321578668618,
+    "brier": 0.09688896049958087,
+    "prevalence": 0.02222953752127303,
+    "auroc_ci": NaN,
+    "auprc_ci": NaN
+   },
+   {
+    "model": "single feature: log_peak_ratio",
+    "evaluation": "training-era episodes",
+    "n": 161002,
+    "n_pos": 3579,
+    "auroc": 0.6261222885858075,
+    "auprc": 0.08674510257004656,
+    "brier": NaN,
+    "prevalence": 0.02222953752127303,
+    "auroc_ci": NaN,
+    "auprc_ci": NaN
+   },
+   {
+    "model": "single feature: exp_share",
+    "evaluation": "training-era episodes",
+    "n": 161002,
+    "n_pos": 3579,
+    "auroc": 0.4219658273058209,
+    "auprc": 0.01844595404060828,
+    "brier": 0.7734501287078017,
+    "prevalence": 0.02222953752127303,
+    "auroc_ci": NaN,
+    "auprc_ci": NaN
+   },
+   {
+    "model": "single feature: agemiss_share",
+    "evaluation": "training-era episodes",
+    "n": 161002,
+    "n_pos": 3579,
+    "auroc": 0.7017843102854506,
+    "auprc": 0.060224350797203174,
+    "brier": 0.20706251739168405,
+    "prevalence": 0.02222953752127303,
+    "auroc_ci": NaN,
+    "auprc_ci": NaN
+   },
+   {
+    "model": "gradient_boosting",
+    "evaluation": "temporal test (episodes starting >= 2023Q1)",
+    "n": 73417,
+    "n_pos": 156,
+    "auroc": 0.9931622239978664,
+    "auprc": 0.3796294489325473,
+    "brier": 0.00748505253907767,
+    "prevalence": 0.0021248484683383958,
+    "auroc_ci": [
+     0.9911224276525414,
+     0.994809321365913
+    ],
+    "auprc_ci": [
+     0.3018300796264232,
+     0.4658686371579842
+    ]
+   },
+   {
+    "model": "logistic",
+    "evaluation": "temporal test (episodes starting >= 2023Q1)",
+    "n": 73417,
+    "n_pos": 156,
+    "auroc": 0.9832349495778878,
+    "auprc": 0.2118918288027144,
+    "brier": 0.03687481189472971,
+    "prevalence": 0.0021248484683383958,
+    "auroc_ci": [
+     0.9782963668250504,
+     0.9873656070091733
+    ],
+    "auprc_ci": [
+     0.15319767870863588,
+     0.27653874026866315
+    ]
+   }
+  ]
+ },
+ "distortion": [
+  {
+   "analysis": "without lawyer reports",
+   "signals_all": 1415652,
+   "signals_after": 1409162,
+   "lost": 21397,
+   "gained": 14907,
+   "lost_pct": 1.5114590308917728
+  },
+  {
+   "analysis": "without own surge-episode reports",
+   "signals_all": 1415652,
+   "signals_after": 1391951,
+   "lost": 23701,
+   "gained": 0,
+   "lost_pct": 1.6742108936377018
+  },
+  {
+   "analysis": "without own predicted-litigation episodes",
+   "signals_all": 1415652,
+   "signals_after": 1414223,
+   "lost": 1429,
+   "gained": 0,
+   "lost_pct": 0.10094288709372078
+  }
+ ],
+ "reference": {
+  "n": 28,
+  "found": 28,
+  "with_surge": 26,
+  "with_litigation_episode": 16,
+  "median_lawyer_share": 0.1534272446796866,
+  "signal_lost_without_lawyers": 0
+ },
+ "base_rate_pairs_with_litigation_episode": 0.005302915925202761,
+ "runtime_min": 58.670344201723736
+}
