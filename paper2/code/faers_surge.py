@@ -772,6 +772,83 @@ def surge_flags(Y, E, z, phi):
     return S | (left & right & ~S & (Y > 0))
 
 
+def _close_gaps(S):
+    l = np.zeros_like(S); l[:, 1:] = S[:, :-1]
+    r = np.zeros_like(S); r[:, :-1] = S[:, 1:]
+    return S | (l & r & ~S)
+
+
+def detection_benchmark(Y, M, E, z, phi, L, S_full, T, out_tables, n_pelt=50_000, seed=SEED):
+    """Compare surge detectors on the real series against lawyer bursts, defined independently of
+    any expected-count model: pair-quarters with >= 10 lawyer reports making up >= 50% of the
+    quarter's reports. Reports recall of lawyer-burst quarters, number of flagged quarters and
+    the share of flagged quarters that are lawyer bursts."""
+    from scipy.stats import poisson
+    t0 = time.time()
+    Y = Y.astype(np.float64); M = M.astype(np.float64)
+    truth = (L >= 10) & (L >= 0.5 * Y)
+    Ec = np.maximum(E, 0.5); ph = np.asarray(phi, float)[:, None]
+
+    def tail(Ec_, ph_):
+        pv = np.ones_like(Ec_); c = Y >= SURGE_MIN_N
+        pv[c] = poisson.sf(np.ceil((Y / ph_)[c]) - 1, (Ec_ / ph_)[c]); return pv
+    z1 = (Y - Ec) / np.sqrt(Ec)
+    bu = Y.sum(1) / np.maximum(M.sum(1), 1); Eu = np.maximum(bu[:, None] * M, 0.5)
+    phu = np.clip(np.nanmedian((Y - Eu) ** 2 / Eu, 1) / 0.455, 1, 50)[:, None]
+    zu = (Y - Eu) / np.sqrt(phu * Eu)
+    prev = np.full_like(Y, 1e9)
+    cs = np.cumsum(np.c_[np.zeros(len(Y)), Y], 1)
+    prev[:, 4:] = (cs[:, 4:T] - cs[:, 0:T - 4]) / 4.0
+    dets = {
+        "Full rule (this study)": S_full.astype(bool),
+        "No overdispersion (Poisson, phi = 1)": _close_gaps((Y >= 10) & (Y >= 3 * Ec) & (z1 >= 4) & (tail(Ec, np.ones_like(ph)) < SURGE_P)),
+        "Untrimmed baseline rate": _close_gaps((Y >= 10) & (Y >= 3 * Eu) & (zu >= 4) & (tail(Eu, phu) < SURGE_P)),
+        "z >= 4 only": _close_gaps((Y >= 10) & (z >= 4)),
+        "Ratio only (Y >= 3E)": _close_gaps((Y >= 10) & (Y >= 3 * Ec)),
+        "Raw count jump (no exposure)": _close_gaps((Y >= 10) & (Y >= 3 * prev)),
+    }
+    rows = []
+    def score(name, Sx, tr, sample):
+        fl = int(Sx.sum()); hit = int((Sx & tr).sum())
+        eps = episodes_from_flags(Sx)
+        rows.append(dict(detector=name, sample=sample, series=int(len(Sx)), flagged_quarters=fl,
+                         episodes=len(eps), lawyer_burst_quarters=int(tr.sum()),
+                         recall_lawyer_bursts=hit / max(int(tr.sum()), 1),
+                         share_flagged_that_are_lawyer_bursts=hit / max(fl, 1)))
+    for nm, Sx in dets.items():
+        score(nm, Sx, truth, "all series")
+    # PELT-only on a random sample (Python loop), with the full rule on the same sample for comparison
+    rng = np.random.default_rng(seed)
+    idx = rng.choice(len(Y), min(n_pelt, len(Y)), replace=False)
+    Sp = np.zeros((len(idx), T), bool); pen = 2 * np.log(T) + 2
+    for j, i in enumerate(idx):
+        cps, rates = pelt_poisson(Y[i], M[i], pen, phi=float(phi[i]))
+        bnd = [0] + cps + [T]; base = np.median(rates) if len(rates) else 0
+        for (a, c_), r in zip(zip(bnd[:-1], bnd[1:]), rates):
+            if base > 0 and r >= 3 * base:
+                Sp[j, a:c_] = True
+    Sp &= Y[idx] >= 10
+    score("PELT change points only", Sp, truth[idx], f"random {len(idx):,} series")
+    score("Full rule (this study)", S_full[idx].astype(bool), truth[idx], f"random {len(idx):,} series")
+    bench = pd.DataFrame(rows)
+    bench.to_csv(os.path.join(out_tables, "detection_benchmark_real.csv"), index=False)
+    log(f"  detection benchmark ({time.time() - t0:.0f} s):\n" + bench.round(3).to_string(index=False))
+    return bench.to_dict("records")
+
+
+def export_series(Y, L, root_q, pairs, D, out):
+    """Compact export of the pair series so later analyses need no new Kaggle run."""
+    from scipy import sparse
+    d = os.path.join(out, "series"); os.makedirs(d, exist_ok=True)
+    sparse.save_npz(os.path.join(d, "Y_pair_quarter.npz"), sparse.csr_matrix(Y.astype(np.float32)))
+    sparse.save_npz(os.path.join(d, "L_lawyer_pair_quarter.npz"), sparse.csr_matrix(L.astype(np.float32)))
+    np.savez_compressed(os.path.join(d, "root_quarter_totals.npz"), root_q=root_q.astype(np.int32))
+    pt = pairs[["root", "pt", "a", "a_lw"]].copy()
+    pt["drug"] = D.root_names[pt.root.values]; pt["event"] = D.pt_names[pt.pt.values]
+    pt.to_csv(os.path.join(d, "pairs.csv.gz"), index=False, compression="gzip")
+    log(f"  series exported to {d}")
+
+
 def episodes_from_flags(S):
     P, T = S.shape
     pad = np.zeros((P, T + 2), np.int8); pad[:, 1:-1] = S
@@ -1207,6 +1284,14 @@ def main():
     eps["root"] = pairs["root"].values[eps["pair"].values]
     eps["pt"] = pairs["pt"].values[eps["pair"].values]
     log(f"Surges: {int(S.any(1).sum()):,} of {P:,} pairs have >= 1 surge quarter; {len(eps):,} episodes")
+    try:
+        L = np.zeros((P, T), np.float32)
+        L[tsl["pair"].values, tsl["q"].values] = tsl["lw"].values
+        results["detection_benchmark"] = detection_benchmark(Y, M, E, z, phi, L, S, T, os.path.join(args.out, "tables"))
+        export_series(Y, L, tot["root_q"][:, :T], pairs, D, args.out)
+        del L
+    except Exception as ex:  # the benchmark must never stop the main analysis
+        log(f"  detection benchmark skipped: {ex!r}")
     f = episode_features(eps, pairs, tsl, Y, E, z, S, phi, T)
     f["drug"] = D.root_names[f["root"].values]; f["event"] = D.pt_names[f["pt"].values]
     f["start_q"] = [quarter_label(q) for q in f.start]; f["end_q"] = [quarter_label(q) for q in f.end]

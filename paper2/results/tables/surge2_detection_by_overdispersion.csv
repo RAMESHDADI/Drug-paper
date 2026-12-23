@@ -1,0 +1,11 @@
+detector,overdispersion,series,recall,false_per_1000_series,precision
+Full rule (this study),all,19657,0.9306498545101843,110.24062674874091,0.47030065998533366
+Full rule (this study),none (Poisson),4924,0.9903288201160542,0.20308692120227456,0.998062015503876
+Full rule (this study),mild (k = 20),4901,0.9844961240310077,2.0403999183840034,0.9806949806949807
+Full rule (this study),moderate (k = 5),4956,0.9176954732510288,57.909604519774014,0.6084583901773534
+Full rule (this study),strong (k = 2),4876,0.8342541436464088,383.30598851517635,0.19578313253012047
+Full rule + PELT confirmation (rate ≥ 2× median segment),all,19657,0.8040737148399612,7.122144783028946,0.9223516361619523
+Full rule + PELT confirmation (rate ≥ 2× median segment),none (Poisson),4924,0.9032882011605415,0.0,1.0
+Full rule + PELT confirmation (rate ≥ 2× median segment),mild (k = 20),4901,0.8798449612403101,0.0,1.0
+Full rule + PELT confirmation (rate ≥ 2× median segment),moderate (k = 5),4956,0.7880658436213992,0.8071025020177562,0.9896640826873385
+Full rule + PELT confirmation (rate ≥ 2× median segment),strong (k = 2),4876,0.6519337016574586,27.891714520098443,0.7235772357723578
